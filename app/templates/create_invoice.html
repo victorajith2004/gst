@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Invoice</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: white;
+        }
+        h2, h3 {
+            text-align: center;
+        }
+        form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input, select {
+            padding: 5px;
+            width: 200px;
+            margin-top: 5px;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+        .actions a {
+            text-decoration: none;
+            padding: 4px 8px;
+            border: 1px solid black;
+            margin: 0 2px;
+        }
+        .actions a:hover {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Add New Invoice</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Customer:</label>
+    <select name="customer" required>
+        {% for customer in customers %}
+        <option value="{{ customer.id }}">{{ customer.name }}</option>
+        {% empty %}
+        <option disabled>No customers available</option>
+        {% endfor %}
+    </select>
+
+    <label>Item:</label>
+    <input type="text" name="item" required>
+
+    <label>Quantity:</label>
+    <input type="number" name="quantity" min="1" required>
+
+    <label>Price:</label>
+    <input type="text" name="price" required>
+
+    <label>Tax (%):</label>
+    <input type="text" name="tax" value="0">
+
+    <br><br>
+    <input type="submit" value="Save Invoice">
+</form>
+
+<hr>
+
+<h3>Invoice List</h3>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Item</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Tax (%)</th>
+        <th>Total</th>
+        <th>Actions</th>
+    </tr>
+    {% for invoice in invoices %}
+    <tr>
+        <td>{{ invoice.id }}</td>
+        <td>{{ invoice.customer.name }}</td>
+        <td>{{ invoice.item }}</td>
+        <td>{{ invoice.quantity }}</td>
+        <td>{{ invoice.price }}</td>
+        <td>{{ invoice.tax }}</td>
+        <td>{{ invoice.total }}</td>
+        <td class="actions">
+            <a href="{% url 'update_invoice' invoice.id %}">Edit</a>
+            <a href="{% url 'delete_invoice' invoice.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="8">No invoices yet</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

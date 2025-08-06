@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 20px;
+        }
+
+        .nav {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .nav a {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            background-color: #45a049;
+        }
+
+        .logout {
+            background-color: #f44336 !important;
+        }
+
+        .logout:hover {
+            background-color: #d32f2f !important;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Welcome to GST Billing Dashboard</h1>
+
+<div class="nav">
+    <a href="{% url 'create_customer' %}">Add Customer</a>
+    <a href="{% url 'create_invoice' %}">Add Invoice</a>
+
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+</div>
+
+</body>
+</html>

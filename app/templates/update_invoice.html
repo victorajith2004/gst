@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Invoice</title>
+    <style>
+        body { font-family: Arial; }
+        h2 { text-align: center; }
+        form { text-align: center; }
+        label { display: block; margin-top: 10px; }
+        input, select { padding: 5px; width: 200px; }
+    </style>
+</head>
+<body>
+
+<h2>Update Invoice</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Customer:</label>
+    <select name="customer">
+        {% for customer in customers %}
+        <option value="{{ customer.id }}" {% if customer.id == invoice.customer.id %}selected{% endif %}>
+            {{ customer.name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Item:</label>
+    <input type="text" name="item" value="{{ invoice.item }}">
+
+    <label>Quantity:</label>
+    <input type="number" name="quantity" value="{{ invoice.quantity }}">
+
+    <label>Price:</label>
+    <input type="text" name="price" value="{{ invoice.price }}">
+
+    <label>Tax (%):</label>
+    <input type="text" name="tax" value="{{ invoice.tax }}">
+
+    <br><br>
+    <input type="submit" value="Update Invoice">
+</form>
+
+</body>
+</html>

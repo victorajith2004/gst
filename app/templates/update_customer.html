@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Customer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            width: 300px;
+            margin: 20px auto;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="submit"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        input[type="submit"] {
+            background-color: #ff9800;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #e68900;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Update Customer</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Name:</label>
+    <input type="text" name="name" value="{{ customer.name }}" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" value="{{ customer.email }}" required>
+
+    <label>Phone:</label>
+    <input type="text" name="phone" value="{{ customer.phone }}" required>
+     <label>Address:</label><br>
+<input type="text" name="address" value="{{ customer.address }}"><br><br>
+
+    <input type="submit" value="Update Customer">
+</form>
+
+</body>
+</html>
